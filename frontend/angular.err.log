@@ -1,0 +1,36 @@
+[1m[31m[2m03:40:11[22m[1m [31m[1m[vite][22m[1m[31m [31mhttp proxy error: /api/posts[31m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7)[39m[22m
+[1m[31m[2m03:59:02[22m[1m [31m[1m[vite][22m[1m[31m [31mhttp proxy error: /api/posts[31m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7)[39m[22m
+[1m[31m[2m06:07:39[22m[1m [31m[1m[vite][22m[1m[31m [31mhttp proxy error: /api/posts[31m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7)[39m[22m
+[1m[31m[2m06:09:14[22m[1m [31m[1m[vite][22m[1m[31m [31mhttp proxy error: /api/posts[31m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7)[39m[22m
+[1m[31m[2m06:11:44[22m[1m [31m[1m[vite][22m[1m[31m [31mhttp proxy error: /api/posts[31m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7)[39m[22m
+[1m[31m[2m06:17:36[22m[1m [31m[1m[vite][22m[1m[31m [31mhttp proxy error: /api/posts[31m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7)[39m[22m
+[1m[31m[2m06:20:10[22m[1m [31m[1m[vite][22m[1m[31m [31mhttp proxy error: /api/posts[31m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7)[39m[22m
+[1m[31m[2m06:36:04[22m[1m [31m[1m[vite][22m[1m[31m [31mhttp proxy error: /api/posts[31m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7)[39m[22m
+[1m[31m[2m07:23:20[22m[1m [31m[1m[vite][22m[1m[31m [31mhttp proxy error: /api/posts[31m
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1193:18)
+    at afterConnectMultiple (node:net:1783:7)[39m[22m

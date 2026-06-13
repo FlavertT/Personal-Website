@@ -1,0 +1,186 @@
+<div class="site" [class.dark]="darkMode()">
+  <header class="topbar">
+    <a class="brand" href="#home"><i aria-hidden="true"></i><span>FLV / JOURNAL</span></a>
+    <nav [class.open]="menuOpen()">
+      <a href="#journal" (click)="menuOpen.set(false)">Journal</a>
+      <a href="#aerial" (click)="menuOpen.set(false)">Drone</a>
+      <a href="#manifesto" (click)="menuOpen.set(false)">Manifiesto</a>
+      <a href="#profile" (click)="menuOpen.set(false)">Sobre mí</a>
+      <a href="#contact" (click)="menuOpen.set(false)">Contacto</a>
+    </nav>
+    <div class="actions">
+      <button class="circle" (click)="toggleTheme()" aria-label="Cambiar tema">{{ darkMode() ? '☀' : '◐' }}</button>
+      <button class="circle menu" (click)="menuOpen.set(!menuOpen())" aria-label="Abrir menú">{{ menuOpen() ? '×' : '≡' }}</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">Archivo personal & cultura visual</span>
+        <h1>Ideas para <em>mirar</em> mejor.</h1>
+        <p>Una bitácora personal sobre ropa, películas, objetos y espacios. Lo que usamos, lo que habitamos y las imágenes que se quedan con nosotros.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#journal">Explorar el journal <span aria-hidden="true">↘</span></a>
+          <span class="mono">Edición 01 · Otoño / Invierno</span>
+        </div>
+      </div>
+
+      <aside class="profile" id="profile">
+        <figure class="portrait">
+          <img
+            src="/flavio-sistro.jpg"
+            alt="Retrato de Flavio Sistro frente a vitrales"
+            width="768"
+            height="1152"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high">
+          <figcaption>
+            <strong>FLAVIO SISTRO</strong>
+            <span>BUENOS AIRES / 2026</span>
+          </figcaption>
+        </figure>
+        <div class="profile-head"><h2>Flavio Sistro</h2><i aria-hidden="true"></i></div>
+        <p>Creador digital, desarrollador y observador profesional de detalles. Buenos Aires, AR.</p>
+        <div class="chips">
+          <a href="/Flavio-Sistro-CV.pdf" target="_blank" rel="noopener noreferrer">Ver CV ↗</a>
+          <a href="#">Instagram ↗</a>
+          <a href="#">LinkedIn ↗</a>
+          <a href="mailto:hola@flvjournal.com">Email ↗</a>
+        </div>
+      </aside>
+    </section>
+
+    <div class="ticker"><p>MODA — PELÍCULAS — INTERIORES — OBJETOS — FOTOGRAFÍA — MÚSICA — OPINIÓN — MODA — PELÍCULAS — INTERIORES — OBJETOS — FOTOGRAFÍA — MÚSICA — OPINIÓN —</p></div>
+
+    <section class="journal section" id="journal">
+      <header class="section-head">
+        <div><span class="mono">Selección reciente / 01—06</span><h2>El journal visual</h2></div>
+        <div class="journal-status">
+          <p>Notas, ensayos breves y obsesiones del momento. Un tablero que cambia con las estaciones y las ideas.</p>
+          <label class="mono" for="journal-progress">Edición publicada · 6 de 6</label>
+          <progress id="journal-progress" value="6" max="6">6 de 6 publicaciones</progress>
+        </div>
+      </header>
+
+      <div class="filters">
+        @for (category of ['TODO', 'MODA', 'CINE', 'INTERIORES', 'ESTILO']; track category) {
+          <button [class.active]="activeCategory() === category" (click)="setCategory($any(category))">{{ category }}</button>
+        }
+      </div>
+
+      <div class="grid">
+        @for (post of filteredPosts(); track post.id; let index = $index) {
+          <article class="story" [class.featured]="post.featured" [class.tall]="index < 2">
+            <img
+              [src]="post.imageUrl"
+              [alt]="post.title"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              fetchpriority="low">
+            <span class="number">0{{ post.id }}</span>
+            <div class="story-copy">
+              <span class="tag">{{ post.category }} / JOURNAL</span>
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.excerpt }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="aerial section" id="aerial">
+      <header class="section-head">
+        <div><span class="mono">Operación de drone / Buenos Aires</span><h2>Desde arriba</h2></div>
+        <p>Vuelo, encuadre y registro aéreo como otra forma de leer la ciudad: geometría, movimiento y escala.</p>
+      </header>
+
+      <div class="aerial-grid">
+        <figure class="aerial-video">
+          <video
+            controls
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="/media/drone-buenos-aires-poster.webp"
+            aria-label="Registro aéreo de Buenos Aires realizado por Flavio Sistro">
+            <source src="/media/drone-buenos-aires.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+          </video>
+          <figcaption>
+            <span class="mono">01 / VIDEO AÉREO</span>
+            <strong>La ciudad en movimiento</strong>
+          </figcaption>
+        </figure>
+
+        <figure class="aerial-photo">
+          <img
+            src="/media/aerial-buenos-aires.webp"
+            alt="Vista aérea de Buenos Aires tomada con drone"
+            width="1350"
+            height="1800"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low">
+          <figcaption>
+            <span class="mono">02 / FOTOGRAFÍA</span>
+            <strong>Geometría urbana</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="letterboxd section" id="movies">
+      <header class="section-head">
+        <div><span class="mono">Diario de películas</span><h2>Últimas en Letterboxd</h2></div>
+        <a class="letterboxd-profile" href="https://letterboxd.com/Flavertt/" target="_blank" rel="noopener noreferrer">
+          Ver perfil completo ↗
+        </a>
+      </header>
+
+      <div class="film-grid">
+        @for (film of letterboxdFilms(); track film.link) {
+          <a class="film-card" [href]="film.link" target="_blank" rel="noopener noreferrer">
+            <img
+              [src]="film.thumbnail"
+              [alt]="'Póster de ' + film.title"
+              width="600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              fetchpriority="low">
+            <div class="film-info">
+              <span class="mono">LETTERBOXD / FLAVERTT</span>
+              <h3>{{ film.title }}</h3>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+
+    <section class="manifesto" id="manifesto">
+      <aside><span class="mono">Nota del editor</span><strong>01</strong><span class="mono">Buenos Aires, Argentina<br>Junio 2026</span></aside>
+      <div>
+        <blockquote>“Mirar lo cotidiano con <em>intención</em>.”</blockquote>
+        <p>Este sitio funciona como archivo, laboratorio y carta abierta. No busca dictar qué mirar, sino compartir una manera curiosa de recorrer la cultura visual.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="newsletter">
+        <div><span class="mono">Correspondencia ocasional</span><h2>Una buena idea, directo a tu inbox.</h2></div>
+        <div>
+          <p>Una selección mensual de películas, prendas, espacios y enlaces que vale la pena guardar. Sin algoritmo y sin ruido.</p>
+          <form (ngSubmit)="subscribe()"><input type="email" name="email" [(ngModel)]="email" placeholder="tu@email.com" required><button type="submit" aria-label="Suscribirse">→</button></form>
+          <small>{{ subscriptionMessage() }}</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 FLV Journal</span><span>Diseñado y editado en Buenos Aires</span><a href="#home">Volver arriba ↑</a></footer>
+</div>
