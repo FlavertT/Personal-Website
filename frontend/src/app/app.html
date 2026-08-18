@@ -1,9 +1,14 @@
 <div class="site" [class.dark]="darkMode()">
   <header class="topbar">
-    <a class="brand" href="#home"><i aria-hidden="true"></i><span>FLV / JOURNAL</span></a>
+    <a class="brand" href="#home" aria-label="FLAVERTT — Volver al inicio">
+      <img src="/brand/flavertt-mark.png" alt="" width="52" height="52" aria-hidden="true">
+      <span>FLAVERTT</span>
+      <small>Journal</small>
+    </a>
     <nav [class.open]="menuOpen()">
       <a href="#journal" (click)="menuOpen.set(false)">Journal</a>
-      <a href="#aerial" (click)="menuOpen.set(false)">Drone</a>
+      <a href="#projects" (click)="menuOpen.set(false)">Proyectos / GitHub</a>
+      <a href="#work" (click)="menuOpen.set(false)">Trabajos</a>
       <a href="#manifesto" (click)="menuOpen.set(false)">Manifiesto</a>
       <a href="#profile" (click)="menuOpen.set(false)">Sobre mí</a>
       <a href="#contact" (click)="menuOpen.set(false)">Contacto</a>
@@ -17,6 +22,9 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-copy">
+        <figure class="brand-lockup">
+          <img src="/brand/flavertt-lockup.png" alt="FLAVERTT" width="1984" height="793" fetchpriority="high">
+        </figure>
         <span class="eyebrow">Archivo personal & cultura visual</span>
         <h1>Ideas para <em>mirar</em> mejor.</h1>
         <p>Una bitácora personal sobre ropa, películas, objetos y espacios. Lo que usamos, lo que habitamos y las imágenes que se quedan con nosotros.</p>
@@ -42,19 +50,111 @@
           </figcaption>
         </figure>
         <div class="profile-head"><h2>Flavio Sistro</h2><i aria-hidden="true"></i></div>
-        <p>Creador digital, desarrollador y observador profesional de detalles. Buenos Aires, AR.</p>
+        <p>Desarrollo experiencias digitales y materiales de comunicación para proyectos propios y clientes que confían en mi trabajo. Buenos Aires, AR.</p>
         <div class="chips">
           <a href="/Flavio-Sistro-CV.pdf" target="_blank" rel="noopener noreferrer">Ver CV ↗</a>
-          <a href="#">Instagram ↗</a>
-          <a href="#">LinkedIn ↗</a>
-          <a href="mailto:hola@flvjournal.com">Email ↗</a>
+          <a href="https://github.com/FlavertT" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/flaverttpuntomov" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="mailto:fsistro@gmail.com">Email ↗</a>
         </div>
       </aside>
     </section>
 
-    <div class="ticker"><p>MODA — PELÍCULAS — INTERIORES — OBJETOS — FOTOGRAFÍA — MÚSICA — OPINIÓN — MODA — PELÍCULAS — INTERIORES — OBJETOS — FOTOGRAFÍA — MÚSICA — OPINIÓN —</p></div>
+    <div class="ticker"><p>DESARROLLO WEB — PROYECTOS REALES — DISEÑO — ESTRATEGIA — FOTOGRAFÍA — CONFIANZA — DESARROLLO WEB — PROYECTOS REALES — DISEÑO — ESTRATEGIA — FOTOGRAFÍA — CONFIANZA —</p></div>
 
-    <section class="journal section" id="journal">
+    <section class="projects section" id="projects">
+      <header class="projects-head">
+        <div>
+          <span class="mono">Trabajo publicado / casos concretos</span>
+          <h2>Proyectos que hablan por mí.</h2>
+        </div>
+        <div class="projects-intro">
+          <p>Esta es mi carta de presentación: proyectos propios y trabajos para personas que confiaron en mí. Cada entrega parte de una necesidad real y busca resolverla con claridad, criterio y cuidado.</p>
+          <a href="https://github.com/FlavertT" target="_blank" rel="noopener noreferrer">Abrir GitHub completo <span>↗</span></a>
+        </div>
+      </header>
+
+      <div class="project-list">
+        @for (project of portfolioProjects; track project.index) {
+          <article class="project-card">
+            <div class="project-index">{{ project.index }}</div>
+            <div class="project-copy">
+              <span class="mono">{{ project.category }}</span>
+              <h3>{{ project.title }}</h3>
+              <p>{{ project.description }}</p>
+              <small>{{ project.trust }}</small>
+              <div class="project-tech">
+                @for (technology of project.technologies; track technology) {
+                  <span>{{ technology }}</span>
+                }
+              </div>
+            </div>
+            <div class="project-links">
+              <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">{{ project.liveLabel }} <span>↗</span></a>
+              @if (project.repositoryUrl) {
+                <a [href]="project.repositoryUrl" target="_blank" rel="noopener noreferrer">Ver repositorio <span>↗</span></a>
+              }
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="project-promise">
+        <span class="mono">Mi forma de trabajar</span>
+        <p>Escuchar, ordenar, resolver y entregar algo que la otra persona pueda usar con confianza.</p>
+      </div>
+    </section>
+
+    <section class="work section" id="work">
+      <header class="work-heading">
+        <div>
+          <span class="mono">Trabajo realizado / archivo visual</span>
+          <h2>Imágenes que documentan <em>procesos, espacios y escala.</em></h2>
+        </div>
+        <p>Una selección de registros aéreos, industriales y editoriales organizada por trabajo.</p>
+      </header>
+
+      <div class="work-filters" aria-label="Filtrar trabajos">
+        @for (filter of workFilters; track filter.value) {
+          <button
+            type="button"
+            [class.active]="activeWork() === filter.value"
+            (click)="setWorkFilter(filter.value)">
+            {{ filter.label }}
+          </button>
+        }
+      </div>
+
+      <div class="work-list">
+        @for (project of filteredWorkProjects(); track project.slug) {
+          <article class="work-project">
+            <header class="work-project-head">
+              <span class="work-project-number">{{ project.index }}</span>
+              <div class="work-project-title">
+                <span class="mono">{{ project.category }}</span>
+                <h3>{{ project.title }}</h3>
+              </div>
+              <p>{{ project.description }}</p>
+              <span class="work-photo-count">{{ project.images.length }} fotos</span>
+            </header>
+
+            <div class="work-gallery" [class.work-gallery--two]="project.images.length === 2">
+              @for (image of project.images; track image.src; let i = $index) {
+                <figure class="work-image" [class.work-image--feature]="i === 0">
+                  <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async">
+                  <figcaption>
+                    <span>{{ project.index }}.{{ i + 1 }}</span>
+                    <strong>{{ project.title }}</strong>
+                  </figcaption>
+                </figure>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+  <section class="journal section" id="journal">
       <header class="section-head">
         <div><span class="mono">Selección reciente / 01—06</span><h2>El journal visual</h2></div>
         <div class="journal-status">
@@ -89,48 +189,6 @@
             </div>
           </article>
         }
-      </div>
-    </section>
-
-    <section class="aerial section" id="aerial">
-      <header class="section-head">
-        <div><span class="mono">Operación de drone / Buenos Aires</span><h2>Desde arriba</h2></div>
-        <p>Vuelo, encuadre y registro aéreo como otra forma de leer la ciudad: geometría, movimiento y escala.</p>
-      </header>
-
-      <div class="aerial-grid">
-        <figure class="aerial-video">
-          <video
-            controls
-            muted
-            loop
-            playsinline
-            preload="none"
-            poster="/media/drone-buenos-aires-poster.webp"
-            aria-label="Registro aéreo de Buenos Aires realizado por Flavio Sistro">
-            <source src="/media/drone-buenos-aires.mp4" type="video/mp4">
-            Tu navegador no puede reproducir este video.
-          </video>
-          <figcaption>
-            <span class="mono">01 / VIDEO AÉREO</span>
-            <strong>La ciudad en movimiento</strong>
-          </figcaption>
-        </figure>
-
-        <figure class="aerial-photo">
-          <img
-            src="/media/aerial-buenos-aires.webp"
-            alt="Vista aérea de Buenos Aires tomada con drone"
-            width="1350"
-            height="1800"
-            loading="lazy"
-            decoding="async"
-            fetchpriority="low">
-          <figcaption>
-            <span class="mono">02 / FOTOGRAFÍA</span>
-            <strong>Geometría urbana</strong>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -182,5 +240,5 @@
     </section>
   </main>
 
-  <footer><span>© 2026 FLV Journal</span><span>Diseñado y editado en Buenos Aires</span><a href="#home">Volver arriba ↑</a></footer>
+  <footer><span>© 2026 FLAVERTT</span><span>Diseñado y editado en Buenos Aires</span><a href="#home">Volver arriba ↑</a></footer>
 </div>

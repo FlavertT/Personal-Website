@@ -24,6 +24,46 @@ interface LetterboxdResponse {
   items: LetterboxdFilm[];
 }
 
+interface PortfolioProject {
+  index: string;
+  title: string;
+  category: string;
+  description: string;
+  trust: string;
+  technologies: string[];
+  liveUrl: string;
+  liveLabel: string;
+  repositoryUrl?: string;
+}
+
+type WorkFilter =
+  | 'TODOS'
+  | 'planta-inyectora'
+  | 'autopartes'
+  | 'solar'
+  | 'tablestacado'
+  | 'cancha-futbol'
+  | 'pilates';
+
+interface WorkImage {
+  src: string;
+  alt: string;
+}
+
+interface WorkProject {
+  slug: Exclude<WorkFilter, 'TODOS'>;
+  index: string;
+  title: string;
+  category: string;
+  description: string;
+  images: WorkImage[];
+}
+
+interface WorkFilterOption {
+  value: WorkFilter;
+  label: string;
+}
+
 const DEMO_POSTS: Post[] = [
   { id: 1, category: 'MODA', title: 'Vestirse también es editar', excerpt: 'Cómo construir un guardarropa con intención y menos ruido.', imageUrl: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1500&q=85', featured: true },
   { id: 2, category: 'INTERIORES', title: 'Una casa que baja el volumen', excerpt: 'Materiales honestos, luz suave y objetos con historia.', imageUrl: '/media/interior-red-light.webp', featured: false },
@@ -54,6 +94,109 @@ const LETTERBOXD_FALLBACK: LetterboxdFilm[] = [
   }
 ];
 
+const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    index: '01',
+    title: 'La Cocina del Bondi',
+    category: 'CASO REAL · PROPUESTA Y PRESUPUESTO',
+    description: 'Presentación comercial creada para ordenar una necesidad real, explicar el alcance del trabajo y ofrecer un próximo paso claro a un emprendimiento gastronómico de Ensenada.',
+    trust: 'Trabajo desarrollado a partir del relevamiento del negocio, su comunicación y sus objetivos comerciales.',
+    technologies: ['Estrategia', 'Diseño editorial', 'Presupuesto', 'Comunicación'],
+    liveUrl: '/projects/la-cocina-del-bondi-propuesta.pdf',
+    liveLabel: 'Ver caso completo'
+  },
+  {
+    index: '02',
+    title: 'FLAVERTT Journal',
+    category: 'SITIO PERSONAL · CÓDIGO PÚBLICO',
+    description: 'Portfolio y archivo editorial responsive que reúne desarrollo web, cultura visual, fotografía aérea y proyectos profesionales en una misma identidad.',
+    trust: 'Diseño, contenido, desarrollo y mantenimiento realizados de punta a punta.',
+    technologies: ['Angular', 'TypeScript', 'Responsive', 'API'],
+    liveUrl: 'https://flavertt.com/',
+    liveLabel: 'Ver sitio publicado',
+    repositoryUrl: 'https://github.com/FlavertT/Personal-Website'
+  }
+];
+
+const WORK_FILTERS: WorkFilterOption[] = [
+  { value: 'TODOS', label: 'Todos' },
+  { value: 'planta-inyectora', label: 'Planta inyectora' },
+  { value: 'autopartes', label: 'Autopartes' },
+  { value: 'solar', label: 'Energía solar' },
+  { value: 'tablestacado', label: 'Tablestacado' },
+  { value: 'cancha-futbol', label: 'Cancha de fútbol' },
+  { value: 'pilates', label: 'Pilates' }
+];
+
+const WORK_PROJECTS: WorkProject[] = [
+  {
+    slug: 'planta-inyectora',
+    index: '01',
+    title: 'Planta inyectora',
+    category: 'DRONE + INTERIOR · INDUSTRIA',
+    description: 'Registro técnico de instalaciones, maquinaria y operación dentro de una planta industrial.',
+    images: Array.from({ length: 4 }, (_, index) => ({
+      src: `/media/work/planta-inyectora-${String(index + 1).padStart(2, '0')}.webp`,
+      alt: `Registro de planta inyectora, fotografía ${index + 1}`
+    }))
+  },
+  {
+    slug: 'autopartes',
+    index: '02',
+    title: 'Autopartes',
+    category: 'FOTOGRAFÍA INDUSTRIAL',
+    description: 'Cobertura de planta, maquinaria y línea de ensamblaje.',
+    images: Array.from({ length: 3 }, (_, index) => ({
+      src: `/media/work/autopartes-${String(index + 1).padStart(2, '0')}.webp`,
+      alt: `Registro industrial de autopartes, fotografía ${index + 1}`
+    }))
+  },
+  {
+    slug: 'solar',
+    index: '03',
+    title: 'Energía solar',
+    category: 'DRONE · ENERGÍA',
+    description: 'Seguimiento aéreo de una instalación fotovoltaica industrial, desde el montaje hasta la vista general del sistema.',
+    images: Array.from({ length: 6 }, (_, index) => ({
+      src: `/media/work/solar-${String(index + 1).padStart(2, '0')}.webp`,
+      alt: `Instalación industrial de energía solar, fotografía ${index + 1}`
+    }))
+  },
+  {
+    slug: 'tablestacado',
+    index: '04',
+    title: 'Tablestacado',
+    category: 'DRONE · OBRA CIVIL',
+    description: 'Registro aéreo del avance de una obra civil sobre el frente costero.',
+    images: Array.from({ length: 3 }, (_, index) => ({
+      src: `/media/work/tablestacado-${String(index + 1).padStart(2, '0')}.webp`,
+      alt: `Obra de tablestacado en frente costero, fotografía ${index + 1}`
+    }))
+  },
+  {
+    slug: 'cancha-futbol',
+    index: '05',
+    title: 'Cancha de fútbol',
+    category: 'FOTOGRAFÍA AÉREA · DEPORTE',
+    description: 'Registro aéreo nocturno de un complejo deportivo, con vistas cenitales y panorámicas del predio en actividad.',
+    images: Array.from({ length: 2 }, (_, index) => ({
+      src: `/media/work/cancha-futbol-${String(index + 1).padStart(2, '0')}.webp`,
+      alt: `Complejo de canchas de fútbol de noche, fotografía ${index + 1}`
+    }))
+  },
+  {
+    slug: 'pilates',
+    index: '06',
+    title: 'Pilates',
+    category: 'FOTOGRAFÍA · BIENESTAR',
+    description: 'Cobertura fotográfica de una clase, el espacio y su dinámica de trabajo.',
+    images: Array.from({ length: 5 }, (_, index) => ({
+      src: `/media/work/pilates-${String(index + 1).padStart(2, '0')}.webp`,
+      alt: `Cobertura fotográfica de una clase de pilates, fotografía ${index + 1}`
+    }))
+  }
+];
+
 @Component({
   selector: 'app-root',
   imports: [FormsModule],
@@ -68,6 +211,10 @@ export class App implements OnInit {
   readonly menuOpen = signal(false);
   readonly subscriptionMessage = signal('');
   readonly letterboxdFilms = signal<LetterboxdFilm[]>(LETTERBOXD_FALLBACK);
+  readonly portfolioProjects = PORTFOLIO_PROJECTS;
+  readonly workProjects = WORK_PROJECTS;
+  readonly workFilters = WORK_FILTERS;
+  readonly activeWork = signal<WorkFilter>('TODOS');
   email = '';
 
   readonly filteredPosts = computed(() => {
@@ -75,6 +222,13 @@ export class App implements OnInit {
     return category === 'TODO'
       ? this.posts()
       : this.posts().filter(post => post.category === category);
+  });
+
+  readonly filteredWorkProjects = computed(() => {
+    const filter = this.activeWork();
+    return filter === 'TODOS'
+      ? this.workProjects
+      : this.workProjects.filter(project => project.slug === filter);
   });
 
   ngOnInit(): void {
@@ -94,6 +248,10 @@ export class App implements OnInit {
 
   setCategory(category: 'TODO' | Category): void {
     this.activeCategory.set(category);
+  }
+
+  setWorkFilter(filter: WorkFilter): void {
+    this.activeWork.set(filter);
   }
 
   toggleTheme(): void {
