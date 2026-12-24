@@ -1,6 +1,23 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, HostListener, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+
+const ARCHIVE_PAGES = [
+  { id: 'home', label: 'Inicio' },
+  { id: 'journal', label: 'Journal' },
+  { id: 'projects', label: 'Proyectos' },
+  { id: 'work', label: 'Trabajos' },
+  { id: 'movies', label: 'Películas' },
+  { id: 'manifesto', label: 'Manifiesto' },
+  { id: 'profile', label: 'Sobre mí' },
+  { id: 'contact', label: 'Contacto' }
+] as const;
+
+type ArchivePage = typeof ARCHIVE_PAGES[number]['id'];
+
+function pageFromHash(): ArchivePage {
+  return ARCHIVE_PAGES.find(page => page.id === window.location.hash.slice(1))?.id ?? 'home';
+}
 
 type Category = 'MODA' | 'CINE' | 'INTERIORES' | 'ESTILO';
 
@@ -201,14 +218,15 @@ const WORK_PROJECTS: WorkProject[] = [
   selector: 'app-root',
   imports: [FormsModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css', './archive.css']
 })
 export class App implements OnInit {
   private readonly http = inject(HttpClient);
   readonly posts = signal<Post[]>(DEMO_POSTS);
   readonly activeCategory = signal<'TODO' | Category>('TODO');
   readonly darkMode = signal(false);
-  readonly menuOpen = signal(false);
+  readonly pages = ARCHIVE_PAGES;
+  readonly activePage = signal<ArchivePage>(pageFromHash());
   readonly subscriptionMessage = signal('');
   readonly letterboxdFilms = signal<LetterboxdFilm[]>(LETTERBOXD_FALLBACK);
   readonly portfolioProjects = PORTFOLIO_PROJECTS;
@@ -244,6 +262,24 @@ export class App implements OnInit {
         }
       }
     });
+  }
+
+  navigate(event: MouseEvent, page: ArchivePage): void {
+    // Preserve normal link behavior for opening a page in another tab/window.
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+
+    if (window.location.hash !== '#' + page) {
+      window.history.pushState(null, '', '#' + page);
+    }
+    this.activePage.set(page);
+    window.scrollTo(0, 0);
+  }
+
+  @HostListener('window:hashchange')
+  syncPage(): void {
+    this.activePage.set(pageFromHash());
+    window.scrollTo(0, 0);
   }
 
   setCategory(category: 'TODO' | Category): void {

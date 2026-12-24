@@ -34,5 +34,5 @@
   src: url("/fonts/playfair-display-italic-500.woff2") format("woff2");
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 body { margin: 0; font-family: "Manrope", sans-serif; }
