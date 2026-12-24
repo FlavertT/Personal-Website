@@ -24,12 +24,12 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the editorial title on the home view', () => {
+  it('should render the professional title and six primary tabs', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Ideas para');
-    expect(compiled.querySelectorAll('.archive-nav a')).toHaveLength(8);
+    expect(compiled.querySelector('h1')?.textContent).toContain('Comunicación visual');
+    expect(compiled.querySelectorAll('.archive-nav a')).toHaveLength(6);
     expect(compiled.querySelector('.archive-nav [aria-current="page"]')?.getAttribute('href')).toBe('#home');
   });
 
@@ -82,5 +82,56 @@ describe('App', () => {
     fixture.detectChanges();
     expect(compiled.querySelectorAll('.work-project')).toHaveLength(1);
     expect(compiled.querySelector('.work-project h3')?.textContent).toContain('Autopartes');
+  });
+
+  it('should provide a direct path from home to paid work inquiries', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelectorAll('.front-card')).toHaveLength(2);
+    compiled.querySelector<HTMLAnchorElement>('.front-actions a[href="#contact"]')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('main > section')?.id).toBe('contact');
+    expect(compiled.querySelector('.contact-address')?.getAttribute('href')).toContain('mailto:fsistro@gmail.com');
+    expect(compiled.querySelector('main form')).toBeNull();
+  });
+
+  it('should list the real services and clearly distinguish academic projects', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLAnchorElement>('.archive-nav a[href="#services"]')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.service-card')).toHaveLength(3);
+    compiled.querySelector<HTMLAnchorElement>('.archive-nav a[href="#projects"]')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.project-card')).toHaveLength(3);
+    expect(compiled.querySelector('.project-card:last-child')?.textContent).toContain('PROYECTO ACADÉMICO GRUPAL');
+    expect(compiled.querySelector('.project-card:last-child')?.textContent).toContain('KOTTO');
+  });
+
+  it('should keep the personal archive secondary and avoid broken external posters', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.archive-nav a[href="#movies"]')).toBeNull();
+    compiled.querySelector<HTMLAnchorElement>('.archive-nav a[href="#profile"]')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.personal-links a[href="#journal"]')).toBeTruthy();
+    expect(compiled.querySelector('.personal-links a[href*="letterboxd.com"]')).toBeTruthy();
+    window.history.replaceState(null, '', '#movies');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    fixture.detectChanges();
+    expect(compiled.querySelector('main #movies img')).toBeNull();
+    expect(compiled.querySelector('main #movies a[href*="letterboxd.com"]')).toBeTruthy();
+  });
+
+  it('should hide a failed image instead of showing a broken-image icon', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const image = compiled.querySelector<HTMLImageElement>('.front-media img')!;
+    image.dispatchEvent(new Event('error'));
+    expect(image.hidden).toBe(true);
   });
 });
