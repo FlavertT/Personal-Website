@@ -15,7 +15,7 @@
           aria-hidden="true"
         />
         <span>FLAVERTT</span>
-        <small>Archivo personal</small>
+        <small>Portfolio profesional</small>
       </a>
       <button
         class="theme-toggle"
@@ -46,120 +46,244 @@
   </header>
 
   <main>
-    @if (activePage() === "home" || activePage() === "profile") {
-      <section
-        [class.hero]="activePage() === 'home'"
-        [class.profile-page]="activePage() === 'profile'"
-        [id]="activePage()"
-      >
-        @if (activePage() === "home") {
-          <div class="hero-copy">
-            <figure class="brand-lockup">
-              <img
-                src="/brand/flavertt-lockup.png"
-                alt="FLAVERTT"
-                width="1984"
-                height="793"
-                fetchpriority="high"
-              />
-            </figure>
-            <span class="eyebrow">Archivo personal & cultura visual</span>
-            <h1>Ideas para <em>mirar</em> mejor.</h1>
+    @if (activePage() === "home") {
+      <section class="professional-home" id="home">
+        <div class="front-intro">
+          <div>
+            <span class="eyebrow">Flavio Sistro · Buenos Aires, Argentina</span>
+            <h1>Comunicación visual y <em>desarrollo digital.</em></h1>
+          </div>
+          <div class="front-summary">
             <p>
-              Una bitácora personal sobre ropa, películas, objetos y espacios.
-              Lo que usamos, lo que habitamos y las imágenes que se quedan con
-              nosotros.
+              Soy Flavio. Combino más de una década de experiencia audiovisual
+              con el desarrollo web y la comunicación digital para empresas,
+              instituciones y proyectos.
             </p>
-            <div class="hero-actions">
+            <div class="front-actions">
               <a
-                class="cta"
-                href="#journal"
-                (click)="navigate($event, 'journal')"
-                >Explorar el journal <span aria-hidden="true">↘</span></a
+                class="front-button primary"
+                href="#projects"
+                (click)="navigate($event, 'projects')"
+                >Ver proyectos <span aria-hidden="true">→</span></a
               >
-              <span class="mono">Edición 01 · Otoño / Invierno</span>
+              <a
+                class="front-button secondary"
+                href="#contact"
+                (click)="navigate($event, 'contact')"
+                >Solicitar presupuesto <span aria-hidden="true">→</span></a
+              >
             </div>
           </div>
-        }
-        <aside class="profile">
+        </div>
+
+        <div class="front-grid">
+          <a class="front-card" href="#work" (click)="navigate($event, 'work')">
+            <div class="front-media">
+              <img
+                src="/media/work/solar-01.webp"
+                alt="Registro aéreo de una instalación industrial de energía solar"
+                width="2400"
+                height="1350"
+                fetchpriority="high"
+                (error)="hideBrokenImage($event)"
+              />
+            </div>
+            <div class="front-card-body">
+              <div>
+                <h2>Producción audiovisual</h2>
+                <p>
+                  Video, fotografía industrial, drone y documentación de
+                  procesos.
+                </p>
+              </div>
+              <span class="front-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+          <a
+            class="front-card"
+            href="#projects"
+            (click)="navigate($event, 'projects')"
+          >
+            <div class="front-media technology-media">
+              <img
+                src="/media/desk-color.webp"
+                alt="Detalle de un espacio de trabajo con teclado y cuaderno"
+                width="675"
+                height="1200"
+                (error)="hideBrokenImage($event)"
+              />
+            </div>
+            <div class="front-card-body">
+              <div>
+                <h2>Desarrollo y tecnología</h2>
+                <p>
+                  Experiencias web, proyectos digitales y formación técnica.
+                </p>
+              </div>
+              <span class="front-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+        <div class="front-footer">
+          <a href="#services" (click)="navigate($event, 'services')"
+            >Conocer todos los servicios <span aria-hidden="true">→</span></a
+          >
+          <a href="#profile" (click)="navigate($event, 'profile')"
+            >Sobre mi trayectoria <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+    }
+
+    @if (activePage() === "services") {
+      <section class="section professional-section" id="services">
+        <header class="professional-heading">
+          <span class="mono">Servicios</span>
+          <h1>Ideas claras. <em>Soluciones concretas.</em></h1>
+          <p>
+            Desde la producción de una pieza visual hasta la creación de un
+            sitio web, trabajo para dar forma a lo que necesitás comunicar.
+          </p>
+        </header>
+        <div class="service-grid">
+          @for (service of services; track service.title) {
+            <article class="service-card">
+              <h2>{{ service.title }}</h2>
+              <p>{{ service.description }}</p>
+              <ul>
+                @for (item of service.items; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+              <a
+                class="service-link"
+                [href]="'#' + service.target"
+                (click)="navigate($event, service.target)"
+                >{{ service.link }} <span aria-hidden="true">→</span></a
+              >
+            </article>
+          }
+        </div>
+        <div class="professional-cta">
+          <div>
+            <h2>¿Tenés un proyecto en mente?</h2>
+            <p>Contame qué necesitás y armamos el alcance del trabajo.</p>
+          </div>
+          <a
+            class="front-button primary"
+            href="#contact"
+            (click)="navigate($event, 'contact')"
+            >Solicitar presupuesto <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+    }
+
+    @if (activePage() === "profile") {
+      <section class="section about-page" id="profile">
+        <div class="about-grid">
           <figure class="portrait">
             <img
               src="/flavio-sistro.jpg"
               alt="Retrato de Flavio Sistro frente a vitrales"
               width="768"
               height="1152"
-              loading="eager"
-              decoding="async"
               fetchpriority="high"
             />
             <figcaption>
-              <strong>FLAVIO SISTRO</strong>
-              <span>BUENOS AIRES / 2026</span>
+              <strong>FLAVIO SISTRO</strong><span>BUENOS AIRES, ARGENTINA</span>
             </figcaption>
           </figure>
-          <div class="profile-head">
-            <h2>Flavio Sistro</h2>
-            <i aria-hidden="true"></i>
+          <div class="about-copy">
+            <span class="mono">Sobre mí</span>
+            <h1>Flavio Sistro</h1>
+            <p class="about-lead">
+              Producción audiovisual, comunicación y desarrollo digital.
+            </p>
+            <p>
+              Hace más de diez años trabajo en producción audiovisual, edición y
+              comunicación. Hoy combino esa experiencia con mi formación en
+              programación y ciberseguridad, desarrollando proyectos que reúnen
+              una mirada creativa y una base técnica.
+            </p>
+            <div class="about-facts">
+              <div>
+                <strong>10+ años</strong><span>Trayectoria audiovisual</span>
+              </div>
+              <div>
+                <strong>Ciberseguridad</strong
+                ><span>Diplomatura finalizada</span>
+              </div>
+            </div>
+            <div class="chips about-links">
+              <a
+                href="/Flavio-Sistro-CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver CV →</a
+              >
+              <a
+                href="https://github.com/FlavertT"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub →</a
+              >
+              <a
+                href="https://www.linkedin.com/in/flaverttpuntomov"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn →</a
+              >
+              <a href="#contact" (click)="navigate($event, 'contact')"
+                >Contacto →</a
+              >
+            </div>
+            <div class="personal-archive">
+              <h2>Archivo personal</h2>
+              <p>
+                Mis intereses fuera del trabajo: cine, objetos, interiores y
+                cultura visual.
+              </p>
+              <div class="personal-links">
+                <a href="#journal" (click)="navigate($event, 'journal')"
+                  >Journal →</a
+                >
+                <a href="#manifesto" (click)="navigate($event, 'manifesto')"
+                  >Manifiesto →</a
+                >
+                <a
+                  href="https://letterboxd.com/Flavertt/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Letterboxd →</a
+                >
+              </div>
+            </div>
           </div>
-          <p>
-            Desarrollo experiencias digitales y materiales de comunicación para
-            proyectos propios y clientes que confían en mi trabajo. Buenos
-            Aires, AR.
-          </p>
-          <div class="chips">
-            <a
-              href="/Flavio-Sistro-CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Ver CV ↗</a
-            >
-            <a
-              href="https://github.com/FlavertT"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub ↗</a
-            >
-            <a
-              href="https://www.linkedin.com/in/flaverttpuntomov"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn ↗</a
-            >
-            <a href="mailto:fsistro@gmail.com">Email ↗</a>
-          </div>
-        </aside>
+        </div>
       </section>
-    }
-
-    @if (activePage() === "home") {
-      <div class="ticker">
-        <p>
-          DESARROLLO WEB — PROYECTOS REALES — DISEÑO — ESTRATEGIA — FOTOGRAFÍA —
-          CONFIANZA — DESARROLLO WEB — PROYECTOS REALES — DISEÑO — ESTRATEGIA —
-          FOTOGRAFÍA — CONFIANZA —
-        </p>
-      </div>
     }
 
     @if (activePage() === "projects") {
       <section class="projects section" id="projects">
         <header class="projects-head">
           <div>
-            <span class="mono">Trabajo publicado / casos concretos</span>
-            <h2>Proyectos que hablan por mí.</h2>
+            <span class="mono"
+              >Desarrollo, comunicación y formación técnica</span
+            >
+            <h2>Proyectos digitales.</h2>
           </div>
           <div class="projects-intro">
             <p>
-              Esta es mi carta de presentación: proyectos propios y trabajos
-              para personas que confiaron en mí. Cada entrega parte de una
-              necesidad real y busca resolverla con claridad, criterio y
-              cuidado.
+              Proyectos propios, propuestas de trabajo y laboratorios
+              académicos. Cada caso distingue el contexto, el trabajo realizado
+              y lo que está disponible para consultar.
             </p>
             <a
               href="https://github.com/FlavertT"
               target="_blank"
               rel="noopener noreferrer"
-              >Abrir GitHub completo <span>↗</span></a
+              >Abrir GitHub completo <span>→</span></a
             >
           </div>
         </header>
@@ -171,8 +295,32 @@
               <div class="project-copy">
                 <span class="mono">{{ project.category }}</span>
                 <h3>{{ project.title }}</h3>
-                <p>{{ project.description }}</p>
-                <small>{{ project.trust }}</small>
+                <dl class="project-facts">
+                  <div>
+                    <dt>Objetivo</dt>
+                    <dd>{{ project.description }}</dd>
+                  </div>
+                  <div>
+                    <dt>Trabajo realizado</dt>
+                    <dd>{{ project.trust }}</dd>
+                  </div>
+                  <div>
+                    <dt>Material disponible</dt>
+                    <dd>{{ project.deliverable }}</dd>
+                  </div>
+                  @if (project.year) {
+                    <div>
+                      <dt>Año</dt>
+                      <dd>{{ project.year }}</dd>
+                    </div>
+                  }
+                  @if (project.result) {
+                    <div>
+                      <dt>Resultado</dt>
+                      <dd>{{ project.result }}</dd>
+                    </div>
+                  }
+                </dl>
                 <div class="project-tech">
                   @for (technology of project.technologies; track technology) {
                     <span>{{ technology }}</span>
@@ -184,14 +332,14 @@
                   [href]="project.liveUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >{{ project.liveLabel }} <span>↗</span></a
+                  >{{ project.liveLabel }} <span>→</span></a
                 >
                 @if (project.repositoryUrl) {
                   <a
                     [href]="project.repositoryUrl"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Ver repositorio <span>↗</span></a
+                    >Ver repositorio <span>→</span></a
                   >
                 }
               </div>
@@ -213,7 +361,7 @@
       <section class="work section" id="work">
         <header class="work-heading">
           <div>
-            <span class="mono">Trabajo realizado / archivo visual</span>
+            <span class="mono">Portfolio audiovisual</span>
             <h2>
               Imágenes que documentan <em>procesos, espacios y escala.</em>
             </h2>
@@ -248,10 +396,50 @@
                 </div>
                 <p>{{ project.description }}</p>
                 <span class="work-photo-count"
-                  >{{ project.images.length }} fotos</span
+                  >{{ project.images.length }} imágenes publicadas</span
                 >
               </header>
 
+              @if (
+                project.client ||
+                project.year ||
+                project.role ||
+                project.deliverable ||
+                project.result
+              ) {
+                <dl class="work-facts">
+                  @if (project.client) {
+                    <div>
+                      <dt>Cliente</dt>
+                      <dd>{{ project.client }}</dd>
+                    </div>
+                  }
+                  @if (project.year) {
+                    <div>
+                      <dt>Año</dt>
+                      <dd>{{ project.year }}</dd>
+                    </div>
+                  }
+                  @if (project.role) {
+                    <div>
+                      <dt>Mi rol</dt>
+                      <dd>{{ project.role }}</dd>
+                    </div>
+                  }
+                  @if (project.deliverable) {
+                    <div>
+                      <dt>Entrega</dt>
+                      <dd>{{ project.deliverable }}</dd>
+                    </div>
+                  }
+                  @if (project.result) {
+                    <div>
+                      <dt>Resultado</dt>
+                      <dd>{{ project.result }}</dd>
+                    </div>
+                  }
+                </dl>
+              }
               <div
                 class="work-gallery"
                 [class.work-gallery--two]="project.images.length === 2"
@@ -268,6 +456,7 @@
                     <img
                       [src]="image.src"
                       [alt]="image.alt"
+                      (error)="hideBrokenImage($event)"
                       loading="lazy"
                       decoding="async"
                     />
@@ -330,6 +519,7 @@
               <img
                 [src]="post.imageUrl"
                 [alt]="post.title"
+                (error)="hideBrokenImage($event)"
                 width="1200"
                 height="900"
                 loading="lazy"
@@ -349,45 +539,29 @@
     }
 
     @if (activePage() === "movies") {
-      <section class="letterboxd section" id="movies">
-        <header class="section-head">
-          <div>
-            <span class="mono">Diario de películas</span>
-            <h2>Últimas en Letterboxd</h2>
-          </div>
+      <section class="section professional-section" id="movies">
+        <header class="professional-heading">
+          <span class="mono">Archivo personal</span>
+          <h1>Diario de películas.</h1>
+          <p>
+            Mis últimas películas y valoraciones están en mi perfil de
+            Letterboxd.
+          </p>
+        </header>
+        <div class="front-actions">
           <a
-            class="letterboxd-profile"
+            class="front-button primary"
             href="https://letterboxd.com/Flavertt/"
             target="_blank"
             rel="noopener noreferrer"
+            >Ver perfil de Letterboxd →</a
           >
-            Ver perfil completo ↗
-          </a>
-        </header>
-
-        <div class="film-grid">
-          @for (film of letterboxdFilms(); track film.link) {
-            <a
-              class="film-card"
-              [href]="film.link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                [src]="film.thumbnail"
-                [alt]="'Póster de ' + film.title"
-                width="600"
-                height="900"
-                loading="lazy"
-                decoding="async"
-                fetchpriority="low"
-              />
-              <div class="film-info">
-                <span class="mono">LETTERBOXD / FLAVERTT</span>
-                <h3>{{ film.title }}</h3>
-              </div>
-            </a>
-          }
+          <a
+            class="front-button secondary"
+            href="#profile"
+            (click)="navigate($event, 'profile')"
+            >Volver a Sobre mí →</a
+          >
         </div>
       </section>
     }
@@ -410,28 +584,50 @@
     }
 
     @if (activePage() === "contact") {
-      <section class="section" id="contact">
-        <div class="newsletter">
-          <div>
-            <span class="mono">Correspondencia ocasional</span>
-            <h2>Una buena idea, directo a tu inbox.</h2>
-          </div>
-          <div>
+      <section class="section professional-section contact-page" id="contact">
+        <header class="professional-heading">
+          <span class="mono">Contacto profesional</span>
+          <h1>Contame qué <em>necesitás.</em></h1>
+          <p>
+            Si tenés un proyecto audiovisual, una necesidad de comunicación o
+            una idea para desarrollar, podemos conversar sobre cómo encararla.
+          </p>
+        </header>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h2>Escribime por email</h2>
+            <a
+              class="contact-address"
+              href="mailto:fsistro@gmail.com?subject=Consulta%20desde%20FLAVERTT"
+              >fsistro@gmail.com</a
+            >
             <p>
-              Una selección mensual de películas, prendas, espacios y enlaces
-              que vale la pena guardar. Sin algoritmo y sin ruido.
+              Tu mensaje se abre directamente en tu aplicación de correo; no se
+              almacena en este sitio.
             </p>
-            <form (ngSubmit)="subscribe()">
-              <input
-                type="email"
-                name="email"
-                [(ngModel)]="email"
-                placeholder="tu@email.com"
-                required
-              /><button type="submit" aria-label="Suscribirse">→</button>
-            </form>
-            <small>{{ subscriptionMessage() }}</small>
-          </div>
+            <a
+              class="front-button primary"
+              href="mailto:fsistro@gmail.com?subject=Consulta%20desde%20FLAVERTT"
+              >Enviar consulta <span aria-hidden="true">→</span></a
+            >
+            <a
+              class="contact-social"
+              href="https://www.linkedin.com/in/flaverttpuntomov"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Contactar por LinkedIn →</a
+            >
+          </article>
+          <article class="contact-brief">
+            <h2>Para empezar</h2>
+            <p>Contame brevemente:</p>
+            <ul>
+              <li>Qué querés hacer o resolver.</li>
+              <li>Qué tipo de material o servicio necesitás.</li>
+              <li>Si tenés una fecha estimada de entrega.</li>
+              <li>Qué materiales y referencias ya tenés.</li>
+            </ul>
+          </article>
         </div>
       </section>
     }

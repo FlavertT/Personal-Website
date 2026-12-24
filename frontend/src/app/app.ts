@@ -1,16 +1,20 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, computed, HostListener, inject, OnInit, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 
-const ARCHIVE_PAGES = [
+const MAIN_PAGES = [
   { id: 'home', label: 'Inicio' },
-  { id: 'journal', label: 'Journal' },
+  { id: 'services', label: 'Servicios' },
   { id: 'projects', label: 'Proyectos' },
-  { id: 'work', label: 'Trabajos' },
-  { id: 'movies', label: 'Películas' },
-  { id: 'manifesto', label: 'Manifiesto' },
+  { id: 'work', label: 'Portfolio' },
   { id: 'profile', label: 'Sobre mí' },
   { id: 'contact', label: 'Contacto' }
+] as const;
+
+const ARCHIVE_PAGES = [
+  ...MAIN_PAGES,
+  { id: 'journal', label: 'Journal' },
+  { id: 'movies', label: 'Películas' },
+  { id: 'manifesto', label: 'Manifiesto' }
 ] as const;
 
 type ArchivePage = typeof ARCHIVE_PAGES[number]['id'];
@@ -30,23 +34,15 @@ interface Post {
   featured: boolean;
 }
 
-interface LetterboxdFilm {
-  title: string;
-  link: string;
-  thumbnail: string;
-}
-
-interface LetterboxdResponse {
-  status: string;
-  items: LetterboxdFilm[];
-}
-
 interface PortfolioProject {
   index: string;
   title: string;
   category: string;
   description: string;
   trust: string;
+  deliverable: string;
+  year?: string;
+  result?: string;
   technologies: string[];
   liveUrl: string;
   liveLabel: string;
@@ -74,6 +70,11 @@ interface WorkProject {
   category: string;
   description: string;
   images: WorkImage[];
+  client?: string;
+  year?: string;
+  role?: string;
+  deliverable?: string;
+  result?: string;
 }
 
 interface WorkFilterOption {
@@ -90,24 +91,27 @@ const DEMO_POSTS: Post[] = [
   { id: 6, category: 'MODA', title: 'Texturas para el frío', excerpt: 'Cuero, lana, denim y por qué el tacto también comunica.', imageUrl: '/media/persian-rug.webp', featured: false }
 ];
 
-const LETTERBOXD_FEED =
-  'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fletterboxd.com%2FFlavertt%2Frss%2F';
-
-const LETTERBOXD_FALLBACK: LetterboxdFilm[] = [
+const SERVICES = [
   {
-    title: 'Die My Love, 2025 - ★★★',
-    link: 'https://letterboxd.com/flavertt/film/die-my-love/',
-    thumbnail: 'https://a.ltrbxd.com/resized/film-poster/9/3/1/4/8/0/931480-die-my-love-0-600-0-900-crop.jpg?v=0aac5c73bb'
+    title: 'Producción audiovisual',
+    description: 'Piezas visuales para comunicar lo que hace una empresa, institución o proyecto.',
+    items: ['Grabación y edición de video', 'Fotografía industrial y editorial', 'Registro aéreo con drone', 'Cobertura y documentación de procesos'],
+    target: 'work' as const,
+    link: 'Ver portfolio audiovisual'
   },
   {
-    title: 'Sentimental Value, 2025 - ★★★★★',
-    link: 'https://letterboxd.com/flavertt/film/sentimental-value-2025/',
-    thumbnail: 'https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-600-0-900-crop.jpg?v=e89e64a309'
+    title: 'Desarrollo web',
+    description: 'Sitios y experiencias digitales con foco en la claridad, el contenido y la usabilidad.',
+    items: ['Sitios institucionales y portfolios', 'Landing pages y presencia digital', 'Prototipos de aplicaciones web', 'Integración de contenidos y APIs'],
+    target: 'projects' as const,
+    link: 'Ver proyectos de desarrollo'
   },
   {
-    title: 'Motel Destino, 2024 - ★★★★★',
-    link: 'https://letterboxd.com/flavertt/film/motel-destino/',
-    thumbnail: 'https://a.ltrbxd.com/resized/film-poster/1/0/4/7/7/9/0/1047790-motel-destino-0-600-0-900-crop.jpg?v=3ce64fa869'
+    title: 'Comunicación digital',
+    description: 'Una mirada integral sobre cómo presentar un proyecto y organizar sus materiales.',
+    items: ['Contenido para medios digitales', 'Diseño de presentaciones y propuestas', 'Comunicación institucional', 'Edición y adaptación de piezas visuales'],
+    target: 'projects' as const,
+    link: 'Ver proyectos'
   }
 ];
 
@@ -117,21 +121,34 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: 'La Cocina del Bondi',
     category: 'CASO REAL · PROPUESTA Y PRESUPUESTO',
     description: 'Presentación comercial creada para ordenar una necesidad real, explicar el alcance del trabajo y ofrecer un próximo paso claro a un emprendimiento gastronómico de Ensenada.',
-    trust: 'Trabajo desarrollado a partir del relevamiento del negocio, su comunicación y sus objetivos comerciales.',
+    trust: 'Relevamiento del negocio, su comunicación y sus objetivos comerciales.',
+    deliverable: 'Propuesta comercial y presupuesto en PDF.',
     technologies: ['Estrategia', 'Diseño editorial', 'Presupuesto', 'Comunicación'],
     liveUrl: '/projects/la-cocina-del-bondi-propuesta.pdf',
-    liveLabel: 'Ver caso completo'
+    liveLabel: 'Ver propuesta'
   },
   {
     index: '02',
-    title: 'FLAVERTT Journal',
+    title: 'FLAVERTT · Portfolio',
     category: 'SITIO PERSONAL · CÓDIGO PÚBLICO',
-    description: 'Portfolio y archivo editorial responsive que reúne desarrollo web, cultura visual, fotografía aérea y proyectos profesionales en una misma identidad.',
+    description: 'Reunir proyectos tecnológicos y trayectoria audiovisual en un sitio personal adaptable a distintos dispositivos.',
     trust: 'Diseño, contenido, desarrollo y mantenimiento realizados de punta a punta.',
+    deliverable: 'Sitio publicado y código fuente disponible.',
     technologies: ['Angular', 'TypeScript', 'Responsive', 'API'],
     liveUrl: 'https://flavertt.com/',
     liveLabel: 'Ver sitio publicado',
     repositoryUrl: 'https://github.com/FlavertT/Personal-Website'
+  },
+  {
+    index: '03',
+    title: 'KOTTO',
+    category: 'PROYECTO ACADÉMICO GRUPAL · CIBERSEGURIDAD',
+    description: 'Laboratorio para estudiar la detección de incidentes y el análisis forense en un entorno industrial simulado.',
+    trust: 'Trabajo final grupal de la Diplomatura en Ciberseguridad Aplicada, con simulación de un PLC, registro de evidencias, alertas y experimentos controlados.',
+    deliverable: 'Prototipo académico, documentación técnica y repositorio público.',
+    technologies: ['Python', 'Django', 'SQLite', 'SOC', 'Forense digital'],
+    liveUrl: 'https://github.com/FlavertT/kotto-laboratorio-soc',
+    liveLabel: 'Ver laboratorio'
   }
 ];
 
@@ -216,24 +233,22 @@ const WORK_PROJECTS: WorkProject[] = [
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
   templateUrl: './app.html',
-  styleUrls: ['./app.css', './archive.css']
+  styleUrls: ['./app.css', './archive.css', './portfolio.css']
 })
 export class App implements OnInit {
   private readonly http = inject(HttpClient);
   readonly posts = signal<Post[]>(DEMO_POSTS);
   readonly activeCategory = signal<'TODO' | Category>('TODO');
   readonly darkMode = signal(false);
-  readonly pages = ARCHIVE_PAGES;
+  readonly pages = MAIN_PAGES;
+  readonly services = SERVICES;
   readonly activePage = signal<ArchivePage>(pageFromHash());
-  readonly subscriptionMessage = signal('');
-  readonly letterboxdFilms = signal<LetterboxdFilm[]>(LETTERBOXD_FALLBACK);
   readonly portfolioProjects = PORTFOLIO_PROJECTS;
   readonly workProjects = WORK_PROJECTS;
   readonly workFilters = WORK_FILTERS;
   readonly activeWork = signal<WorkFilter>('TODOS');
-  email = '';
+  private journalRequested = false;
 
   readonly filteredPosts = computed(() => {
     const category = this.activeCategory();
@@ -250,18 +265,26 @@ export class App implements OnInit {
   });
 
   ngOnInit(): void {
+    if (this.activePage() === 'journal') this.loadJournal();
+  }
+
+  private loadJournal(): void {
+    if (this.journalRequested) return;
+    this.journalRequested = true;
     this.http.get<Post[]>('/api/posts').subscribe({
       next: posts => this.posts.set(posts),
       error: () => this.posts.set(DEMO_POSTS)
     });
+  }
 
-    this.http.get<LetterboxdResponse>(LETTERBOXD_FEED).subscribe({
-      next: response => {
-        if (response.status === 'ok' && response.items.length) {
-          this.letterboxdFilms.set(response.items.slice(0, 3));
-        }
-      }
-    });
+  private activate(page: ArchivePage): void {
+    this.activePage.set(page);
+    if (page === 'journal') this.loadJournal();
+    window.scrollTo(0, 0);
+  }
+
+  hideBrokenImage(event: Event): void {
+    (event.target as HTMLImageElement).hidden = true;
   }
 
   navigate(event: MouseEvent, page: ArchivePage): void {
@@ -272,14 +295,12 @@ export class App implements OnInit {
     if (window.location.hash !== '#' + page) {
       window.history.pushState(null, '', '#' + page);
     }
-    this.activePage.set(page);
-    window.scrollTo(0, 0);
+    this.activate(page);
   }
 
   @HostListener('window:hashchange')
   syncPage(): void {
-    this.activePage.set(pageFromHash());
-    window.scrollTo(0, 0);
+    this.activate(pageFromHash());
   }
 
   setCategory(category: 'TODO' | Category): void {
@@ -292,20 +313,5 @@ export class App implements OnInit {
 
   toggleTheme(): void {
     this.darkMode.update(value => !value);
-  }
-
-  subscribe(): void {
-    const email = this.email.trim();
-    if (!email) return;
-
-    this.http.post('/api/subscriptions', { email }).subscribe({
-      next: () => this.finishSubscription(email),
-      error: () => this.finishSubscription(email)
-    });
-  }
-
-  private finishSubscription(email: string): void {
-    this.subscriptionMessage.set(`LISTO. ${email.toUpperCase()} QUEDÓ EN LA LISTA.`);
-    this.email = '';
   }
 }
