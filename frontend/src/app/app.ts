@@ -51,6 +51,7 @@ interface PortfolioProject {
 
 type WorkFilter =
   | 'TODOS'
+  | 'cimepro'
   | 'planta-inyectora'
   | 'autopartes'
   | 'solar'
@@ -154,6 +155,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 
 const WORK_FILTERS: WorkFilterOption[] = [
   { value: 'TODOS', label: 'Todos' },
+  { value: 'cimepro', label: 'CIMEPRO' },
   { value: 'planta-inyectora', label: 'Planta inyectora' },
   { value: 'autopartes', label: 'Autopartes' },
   { value: 'solar', label: 'Energía solar' },
@@ -164,8 +166,27 @@ const WORK_FILTERS: WorkFilterOption[] = [
 
 const WORK_PROJECTS: WorkProject[] = [
   {
-    slug: 'planta-inyectora',
+    slug: 'cimepro',
     index: '01',
+    title: 'CIMEPRO · Industria y energía solar',
+    category: 'DRONE · FOTOGRAFÍA INDUSTRIAL',
+    description: 'Registro fotográfico del montaje de paneles solares y de las instalaciones industriales. La serie combina vistas aéreas, cenitales y de interior para mostrar la escala del proyecto y el trabajo del equipo en obra.',
+    client: 'CIMEPRO',
+    role: 'Fotografía aérea con drone y registro de instalaciones industriales.',
+    images: [
+      { src: '/media/work/cimepro/montaje-cenital.webp', alt: 'Vista cenital del equipo instalando paneles solares sobre la cubierta industrial' },
+      { src: '/media/work/cimepro/vista-general.webp', alt: 'Vista aérea general de la nave industrial durante el montaje' },
+      { src: '/media/work/cimepro/traslado-paneles.webp', alt: 'Operarios trasladando paneles solares con una plataforma elevadora' },
+      { src: '/media/work/cimepro/interior-industrial.webp', alt: 'Interior de la planta industrial con maquinaria y líneas de producción' },
+      { src: '/media/work/cimepro/estructura-metalica.webp', alt: 'Vista cenital de una estructura metálica en obra' },
+      { src: '/media/work/cimepro/equipo-en-cubierta.webp', alt: 'Equipo trabajando en la cubierta junto a una plataforma elevadora' },
+      { src: '/media/work/cimepro/panoramica-cubierta.webp', alt: 'Panorámica aérea de la cubierta industrial y el montaje de módulos solares' },
+      { src: '/media/work/cimepro/paneles-instalados.webp', alt: 'Vista cenital de filas de paneles solares instalados sobre la cubierta' }
+    ]
+  },
+  {
+    slug: 'planta-inyectora',
+    index: '02',
     title: 'Planta inyectora',
     category: 'DRONE + INTERIOR · INDUSTRIA',
     description: 'Registro técnico de instalaciones, maquinaria y operación dentro de una planta industrial.',
@@ -176,7 +197,7 @@ const WORK_PROJECTS: WorkProject[] = [
   },
   {
     slug: 'autopartes',
-    index: '02',
+    index: '03',
     title: 'Autopartes',
     category: 'FOTOGRAFÍA INDUSTRIAL',
     description: 'Cobertura de planta, maquinaria y línea de ensamblaje.',
@@ -187,7 +208,7 @@ const WORK_PROJECTS: WorkProject[] = [
   },
   {
     slug: 'solar',
-    index: '03',
+    index: '04',
     title: 'Energía solar',
     category: 'DRONE · ENERGÍA',
     description: 'Seguimiento aéreo de una instalación fotovoltaica industrial, desde el montaje hasta la vista general del sistema.',
@@ -198,7 +219,7 @@ const WORK_PROJECTS: WorkProject[] = [
   },
   {
     slug: 'tablestacado',
-    index: '04',
+    index: '05',
     title: 'Tablestacado',
     category: 'DRONE · OBRA CIVIL',
     description: 'Registro aéreo del avance de una obra civil sobre el frente costero.',
@@ -209,7 +230,7 @@ const WORK_PROJECTS: WorkProject[] = [
   },
   {
     slug: 'cancha-futbol',
-    index: '05',
+    index: '06',
     title: 'Cancha de fútbol',
     category: 'FOTOGRAFÍA AÉREA · DEPORTE',
     description: 'Registro aéreo nocturno de un complejo deportivo, con vistas cenitales y panorámicas del predio en actividad.',
@@ -220,7 +241,7 @@ const WORK_PROJECTS: WorkProject[] = [
   },
   {
     slug: 'pilates',
-    index: '06',
+    index: '07',
     title: 'Pilates',
     category: 'FOTOGRAFÍA · BIENESTAR',
     description: 'Cobertura fotográfica de una clase, el espacio y su dinámica de trabajo.',
