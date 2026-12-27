@@ -443,6 +443,7 @@
               <div
                 class="work-gallery"
                 [class.work-gallery--two]="project.images.length === 2"
+                [class.work-gallery--eight]="project.images.length === 8"
               >
                 @for (
                   image of project.images;

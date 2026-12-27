@@ -84,6 +84,24 @@ describe('App', () => {
     expect(compiled.querySelector('.work-project h3')?.textContent).toContain('Autopartes');
   });
 
+  it('should show CIMEPRO first and filter to its eight original photos', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLAnchorElement>('.archive-nav a[href="#work"]')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.work-project h3')?.textContent).toContain('CIMEPRO');
+    const buttons = Array.from(compiled.querySelectorAll<HTMLButtonElement>('.work-filters button'));
+    buttons.find(button => button.textContent?.trim() === 'CIMEPRO')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.work-project')).toHaveLength(1);
+    expect(compiled.querySelector('.work-facts')?.textContent).toContain('CIMEPRO');
+    const photos = Array.from(compiled.querySelectorAll<HTMLImageElement>('.work-gallery img'));
+    expect(photos).toHaveLength(8);
+    expect(photos.every(photo => photo.getAttribute('src')?.startsWith('/media/work/cimepro/') && photo.alt.length > 0)).toBe(true);
+    expect(new Set(photos.map(photo => photo.getAttribute('src'))).size).toBe(8);
+  });
+
   it('should provide a direct path from home to paid work inquiries', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
