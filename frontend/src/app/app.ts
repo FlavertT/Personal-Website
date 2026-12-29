@@ -170,9 +170,11 @@ const WORK_PROJECTS: WorkProject[] = [
     index: '01',
     title: 'CIMEPRO · Industria y energía solar',
     category: 'DRONE · FOTOGRAFÍA INDUSTRIAL',
-    description: 'Registro fotográfico del montaje de paneles solares y de las instalaciones industriales. La serie combina vistas aéreas, cenitales y de interior para mostrar la escala del proyecto y el trabajo del equipo en obra.',
+    description: 'Durante cinco jornadas, documenté el montaje de paneles solares y las instalaciones industriales de CIMEPRO. El registro combinó vistas aéreas, cenitales y de interior para mostrar la escala de la obra y el trabajo del equipo, con fines de comunicación institucional.',
     client: 'CIMEPRO',
+    year: 'Fines de 2025',
     role: 'Fotografía aérea con drone y registro de instalaciones industriales.',
+    deliverable: 'Entrega de todo el material registrado en bruto, sin edición.',
     images: [
       { src: '/media/work/cimepro/montaje-cenital.webp', alt: 'Vista cenital del equipo instalando paneles solares sobre la cubierta industrial' },
       { src: '/media/work/cimepro/vista-general.webp', alt: 'Vista aérea general de la nave industrial durante el montaje' },
