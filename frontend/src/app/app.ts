@@ -54,7 +54,7 @@ type WorkFilter =
   | 'cimepro'
   | 'planta-inyectora'
   | 'autopartes'
-  | 'solar'
+  | 'conteplat'
   | 'tablestacado'
   | 'cancha-futbol'
   | 'pilates';
@@ -156,9 +156,9 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 const WORK_FILTERS: WorkFilterOption[] = [
   { value: 'TODOS', label: 'Todos' },
   { value: 'cimepro', label: 'CIMEPRO' },
+  { value: 'conteplat', label: 'CONTEPLAT' },
   { value: 'planta-inyectora', label: 'Planta inyectora' },
   { value: 'autopartes', label: 'Autopartes' },
-  { value: 'solar', label: 'Energía solar' },
   { value: 'tablestacado', label: 'Tablestacado' },
   { value: 'cancha-futbol', label: 'Cancha de fútbol' },
   { value: 'pilates', label: 'Pilates' }
@@ -187,36 +187,45 @@ const WORK_PROJECTS: WorkProject[] = [
     ]
   },
   {
-    slug: 'planta-inyectora',
+    slug: 'conteplat',
     index: '02',
+    title: 'CONTEPLAT · Producción industrial',
+    category: 'DRONE · FOTOGRAFÍA Y VIDEO INDUSTRIAL',
+    description: 'Cobertura audiovisual de una planta de inyección para los sectores farmacéutico y alimentario. A lo largo de distintas jornadas, documenté sus líneas de producción, maquinaria, logística interna e infraestructura exterior, incluidos los silos y la instalación fotovoltaica.',
+    client: 'CONTEPLAT',
+    year: '2025–2026',
+    role: 'Registro fotográfico y de video, con tomas aéreas de drone y de interior.',
+    images: [
+      { src: '/media/work/solar-01.webp', alt: 'Vista aérea de la fachada de CONTEPLAT y sus instalaciones fotovoltaicas' },
+      { src: '/media/work/conteplat/planta-interior.webp', alt: 'Panorámica del interior de la planta de producción' },
+      { src: '/media/work/conteplat/maquinaria-equipo.webp', alt: 'Maquinaria industrial y trabajadores junto a la línea de producción' },
+      { src: '/media/work/conteplat/logistica-interna.webp', alt: 'Operarios y autoelevador durante el movimiento de materiales' },
+      { src: '/media/work/conteplat/transporte-interno.webp', alt: 'Equipos de transporte interno de materiales' },
+      { src: '/media/work/conteplat/linea-produccion.webp', alt: 'Vista frontal de una línea de producción industrial' },
+      { src: '/media/work/conteplat/silos.webp', alt: 'Vista aérea de los silos y la cubierta de la planta de CONTEPLAT' },
+      { src: '/media/work/conteplat/paneles-cenital.webp', alt: 'Vista cenital del sistema de paneles solares de CONTEPLAT' }
+    ]
+  },
+  {
+    slug: 'planta-inyectora',
+    index: '03',
     title: 'Planta inyectora',
     category: 'DRONE + INTERIOR · INDUSTRIA',
     description: 'Registro técnico de instalaciones, maquinaria y operación dentro de una planta industrial.',
-    images: Array.from({ length: 4 }, (_, index) => ({
-      src: `/media/work/planta-inyectora-${String(index + 1).padStart(2, '0')}.webp`,
-      alt: `Registro de planta inyectora, fotografía ${index + 1}`
-    }))
+    images: [
+      { src: '/media/work/planta-inyectora-01.webp', alt: 'Personal en el área de almacenamiento de una planta industrial' },
+      { src: '/media/work/planta-inyectora-04.webp', alt: 'Máquinas de inyección en planta industrial' }
+    ]
   },
   {
     slug: 'autopartes',
-    index: '03',
+    index: '04',
     title: 'Autopartes',
     category: 'FOTOGRAFÍA INDUSTRIAL',
     description: 'Cobertura de planta, maquinaria y línea de ensamblaje.',
     images: Array.from({ length: 3 }, (_, index) => ({
       src: `/media/work/autopartes-${String(index + 1).padStart(2, '0')}.webp`,
       alt: `Registro industrial de autopartes, fotografía ${index + 1}`
-    }))
-  },
-  {
-    slug: 'solar',
-    index: '04',
-    title: 'Energía solar',
-    category: 'DRONE · ENERGÍA',
-    description: 'Seguimiento aéreo de una instalación fotovoltaica industrial, desde el montaje hasta la vista general del sistema.',
-    images: Array.from({ length: 6 }, (_, index) => ({
-      src: `/media/work/solar-${String(index + 1).padStart(2, '0')}.webp`,
-      alt: `Instalación industrial de energía solar, fotografía ${index + 1}`
     }))
   },
   {

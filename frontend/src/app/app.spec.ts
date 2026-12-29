@@ -102,6 +102,25 @@ describe('App', () => {
     expect(new Set(photos.map(photo => photo.getAttribute('src'))).size).toBe(8);
   });
 
+  it('should show CONTEPLAT as a separate client and avoid mixing its photos with CIMEPRO', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    compiled.querySelector<HTMLAnchorElement>('.archive-nav a[href="#work"]')?.click();
+    fixture.detectChanges();
+    const buttons = Array.from(compiled.querySelectorAll<HTMLButtonElement>('.work-filters button'));
+    buttons.find(button => button.textContent?.trim() === 'CONTEPLAT')?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.work-project')).toHaveLength(1);
+    expect(compiled.querySelector('.work-project h3')?.textContent).toContain('CONTEPLAT');
+    expect(compiled.querySelector('.work-facts')?.textContent).toContain('2025–2026');
+    const photos = Array.from(compiled.querySelectorAll<HTMLImageElement>('.work-gallery img'));
+    expect(photos).toHaveLength(8);
+    expect(photos.every(photo => photo.alt.length > 0 && (photo.getAttribute('src') === '/media/work/solar-01.webp' || photo.getAttribute('src')?.startsWith('/media/work/conteplat/')))).toBe(true);
+    expect(new Set(photos.map(photo => photo.getAttribute('src'))).size).toBe(8);
+    expect(buttons.some(button => button.textContent?.trim() === 'Energía solar')).toBe(false);
+  });
+
   it('should provide a direct path from home to paid work inquiries', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
